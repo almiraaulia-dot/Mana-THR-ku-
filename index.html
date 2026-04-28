@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kejutan THR Spesial!</title>
+    <style>
+        /* Desain Latar Belakang Hijau Motif Ketupat */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #1b4d3e;
+            /* Motif Ketupat menggunakan CSS Pattern */
+            background-image:  linear-gradient(30deg, #246350 12%, transparent 12.5%, transparent 87%, #246350 87.5%, #246350), linear-gradient(150deg, #246350 12%, transparent 12.5%, transparent 87%, #246350 87.5%, #246350), linear-gradient(30deg, #246350 12%, transparent 12.5%, transparent 87%, #246350 87.5%, #246350), linear-gradient(150deg, #246350 12%, transparent 12.5%, transparent 87%, #246350 87.5%, #246350), linear-gradient(60deg, #2d7a63 25%, transparent 25.5%, transparent 75%, #2d7a63 75%, #2d7a63), linear-gradient(60deg, #2d7a63 25%, transparent 25.5%, transparent 75%, #2d7a63 75%, #2d7a63);
+            background-size: 80px 140px;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Container Utama */
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            text-align: center;
+            border: 6px solid #ffd700;
+            width: 320px;
+            z-index: 10;
+            animation: bounceIn 1s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 { color: #1b4d3e; font-size: 1.8rem; margin-bottom: 10px; }
+        p { color: #333; font-weight: 500; }
+
+        /* Tombol */
+        .btn-wrapper {
+            margin-top: 30px;
+            height: 150px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: absolute;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background-color: #ffd700;
+            color: #1b4d3e;
+            left: 20px;
+        }
+
+        #noBtn {
+            background-color: #e74c3c;
+            color: white;
+            right: 20px;
+        }
+
+        /* Animasi Ketupat Melayang di Background */
+        .floating-ketupat {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.3;
+            animation: float 6s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(20deg); }
+        }
+
+        /* Pesan Akhir */
+        #finalMessage {
+            display: none;
+            font-size: 1.2rem;
+            color: #1b4d3e;
+            font-weight: bold;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-ukulele.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="mainBox">
+        <div id="questContent">
+            <h1>Selamat! 🌙</h1>
+            <p>Kamu terpilih mendapatkan THR tahun ini!</p>
+            <p>Apakah kamu mau mengambilnya?</p>
+            
+            <div class="btn-wrapper">
+                <button class="btn" id="yesBtn">YES</button>
+                <button class="btn" id="noBtn">NO</button>
+            </div>
+        </div>
+
+        <div id="finalMessage">
+            <p>🙏</p>
+            <p>"Mungkin kamu sudah sangat kaya hingga kamu tidak mau THR lagi..."</p>
+            <p style="font-size: 0.8rem; color: #666;">Selamat Hari Raya Idul Fitri!</p>
+        </div>
+    </div>
+
+    <div class="floating-ketupat" style="top: 10%; left: 10%;">🫔</div>
+    <div class="floating-ketupat" style="top: 70%; left: 15%;">🫔</div>
+    <div class="floating-ketupat" style="top: 20%; right: 10%;">🫔</div>
+    <div class="floating-ketupat" style="top: 80%; right: 20%;">🫔</div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questContent = document.getElementById('questContent');
+        const finalMessage = document.getElementById('finalMessage');
+        const bgMusic = document.getElementById('bgMusic');
+
+        // Mainkan musik saat interaksi pertama
+        document.body.addEventListener('click', () => {
+            bgMusic.play();
+        }, { once: true });
+
+        // Logika Tombol YES yang kabur
+        yesBtn.addEventListener('mouseover', moveButton);
+        yesBtn.addEventListener('touchstart', moveButton); // Untuk HP
+
+        function moveButton() {
+            // Kalkulasi posisi acak agar tidak keluar layar
+            const x = Math.random() * (window.innerWidth - yesBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - yesBtn.offsetHeight);
+            
+            yesBtn.style.position = 'fixed';
+            yesBtn.style.left = `${x}px`;
+            yesBtn.style.top = `${y}px`;
+            
+            // Efek tambahan saat YES lari
+            yesBtn.innerText = "YAKIN??";
+        }
+
+        // Logika Tombol NO
+        noBtn.addEventListener('click', () => {
+            questContent.style.display = 'none';
+            yesBtn.style.display = 'none';
+            finalMessage.style.display = 'block';
+            
+            // Ubah musik jadi lebih pelan atau efek tertentu (opsional)
+            bgMusic.volume = 0.5;
+        });
+    </script>
+</body>
+</html>
